@@ -22,20 +22,53 @@ type WorkshopLink = {
   icon: ReactNode;
 };
 
+/** One timeline entry: a workshop, a talk, or anything shaped the same way */
+export type EventItem = {
+  title: string;
+  organization?: string;
+  dates?: string;
+  location?: string;
+  description?: string;
+  image?: string;
+  galleryImage?: string;
+  galleryImageWidth?: number;
+  galleryImageHeight?: number;
+  technologies: ReadonlyArray<WorkshopTechnology>;
+  links: ReadonlyArray<WorkshopLink>;
+};
+
 export default function WorkshopsSection() {
   return (
-    <section id="workshops" className="overflow-hidden scroll-mt-4">
+    <EventsSection
+      id="workshops"
+      label="Workshops"
+      items={DATA.workshops as unknown as ReadonlyArray<EventItem>}
+    />
+  );
+}
+
+/** Shared layout for the Workshops and Talks sections */
+export function EventsSection({
+  id,
+  label,
+  items,
+}: {
+  id: string;
+  label: string;
+  items: ReadonlyArray<EventItem>;
+}) {
+  return (
+    <section id={id} className="overflow-hidden scroll-mt-4">
       <div className="flex min-h-0 w-full flex-col gap-y-6 sm:gap-y-8">
         <div className="flex items-center w-full">
           <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
-          <AnchorPill id="workshops">Workshops</AnchorPill>
+          <AnchorPill id={id}>{label}</AnchorPill>
           <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
         </div>
         <Timeline>
-          {DATA.workshops.map((item) => {
-            const technologies =
-              item.technologies as ReadonlyArray<WorkshopTechnology>;
-            const links = item.links as ReadonlyArray<WorkshopLink>;
+          {items.map((item) => {
+            const technologies = item.technologies;
+            const links = item.links;
 
             return (
               <TimelineItem
@@ -84,16 +117,8 @@ export default function WorkshopsSection() {
                       <LightboxImage
                         src={item.galleryImage}
                         alt={`${item.title} snapshot`}
-                        width={
-                          "galleryImageWidth" in item
-                            ? item.galleryImageWidth
-                            : undefined
-                        }
-                        height={
-                          "galleryImageHeight" in item
-                            ? item.galleryImageHeight
-                            : undefined
-                        }
+                        width={item.galleryImageWidth}
+                        height={item.galleryImageHeight}
                         wrapperClassName="block w-full"
                         className="w-full object-cover"
                       />

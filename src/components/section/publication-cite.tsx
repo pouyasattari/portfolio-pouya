@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { Check, Copy, FileDown, ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Icons } from "@/components/icons";
 import type { Publication } from "@/lib/publications";
-import { formatCitation, paperExternalUrl } from "@/lib/publications";
+import { arxivUrl, formatCitation, paperExternalUrl } from "@/lib/publications";
 
 function CopyButton({
   label,
@@ -73,6 +74,11 @@ function CopyButton({
 export default function PublicationCite({ publication }: { publication: Publication }) {
   const citation = formatCitation(publication);
   const external = paperExternalUrl(publication);
+  const arxiv = arxivUrl(publication);
+  const linkClass = cn(
+    "inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium",
+    "text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+  );
 
   return (
     <div className="grid gap-3 rounded-lg border bg-card/50 p-3 sm:p-4">
@@ -108,7 +114,19 @@ export default function PublicationCite({ publication }: { publication: Publicat
                 "text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
               )}
             >
-              <ExternalLink className="size-3.5" />
+              {external === arxiv ? (
+                <Icons.arxiv className="size-3.5" />
+              ) : publication.paperLabel === "Springer" ? (
+                <Icons.springer className="size-3.5" />
+              ) : (
+                <ExternalLink className="size-3.5" />
+              )}
+              {external === arxiv ? "View on arXiv" : `View on ${publication.paperLabel ?? "publisher"}`}
+            </a>
+          ) : null}
+          {arxiv && arxiv !== external ? (
+            <a href={arxiv} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <Icons.arxiv className="size-3.5" />
               View on arXiv
             </a>
           ) : null}

@@ -1,5 +1,13 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, GitBranch, GraduationCap } from "lucide-react";
+import {
+  HomeIcon,
+  GitBranch,
+  GraduationCap,
+  Languages,
+  FileSearch,
+  BrainCircuit,
+  FileText,
+} from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Typescript } from "@/components/ui/svgs/typescript";
@@ -126,7 +134,7 @@ export const DATA = {
       galleryImage: "/EAE.webp",
       galleryImageWidth: 800,
       galleryImageHeight: 450,
-      paperUrl: "https://arxiv.org/abs/2607.16808",
+      paperUrl: "https://link.springer.com/chapter/10.1007/978-3-032-37667-1_11",
       highlightPhrases: [
         "Natural Language Processing",
         "extracting structured event information",
@@ -262,8 +270,18 @@ export const DATA = {
       location: "Naples, Italy 🇮🇹",
       dates: "Sep 7 - 11",
       year: "2026",
-      datePublished: "2026-07",
-      publisher: "arXiv",
+      datePublished: "2026-09-07",
+      publisher: "Springer, Cham",
+      paperLabel: "Springer",
+      bookTitle: "Machine Learning and Knowledge Discovery in Databases. Research Track",
+      series: "Lecture Notes in Computer Science",
+      volume: "16944",
+      pages: "176–192",
+      isbn: "978-3-032-37667-1",
+      doi: "10.1007/978-3-032-37667-1_11",
+      // Springer's own "Cite this paper" text (the proceedings volume is dated 2027)
+      citation:
+        "Pietrantuono, R., Guerriero, A., Sattari, P. (2027). Schema-Constrained Document-Level Event Argument Extraction with Lightweight LLM Fine-Tuning. In: Ceci, M., et al. Machine Learning and Knowledge Discovery in Databases. Research Track. ECML PKDD 2026. Lecture Notes in Computer Science, vol 16944, pp. 176–192. Springer, Cham. https://doi.org/10.1007/978-3-032-37667-1_11",
       arxivId: "2607.16808",
       pdfUrl: "https://arxiv.org/pdf/2607.16808",
       // Human-facing chips shown on the publication page — keep concise.
@@ -316,19 +334,25 @@ export const DATA = {
         "MAVEN",
         "event coreference F1",
       ],
-      bibtex: `@misc{pietrantuono2026schemaconstraineddocumentleveleventargument,
+      bibtex: `@inproceedings{pietrantuono2026schemaconstraineddocumentleveleventargument,
       title={Schema-Constrained Document-Level Event Argument Extraction with Lightweight LLM Fine-Tuning},
-      author={Roberto Pietrantuono and Antonio Guerriero and Pouya Sattari},
-      year={2026},
+      author={Pietrantuono, Roberto and Guerriero, Antonio and Sattari, Pouya},
+      booktitle={Machine Learning and Knowledge Discovery in Databases. Research Track. ECML PKDD 2026},
+      series={Lecture Notes in Computer Science},
+      volume={16944},
+      pages={176--192},
+      year={2027},
+      publisher={Springer, Cham},
+      doi={10.1007/978-3-032-37667-1_11},
+      url={https://doi.org/10.1007/978-3-032-37667-1_11},
       eprint={2607.16808},
       archivePrefix={arXiv},
       primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2607.16808},
 }`,
       abstract:
         "Event Argument Extraction (EAE) converts documents into structured event records by identifying argument spans and assigning them schema-defined roles. Document-level EAE is challenging due to long-range dependencies between triggers and arguments, cross-sentence context, and strict role constraints, which often lead to boundary errors, uncertainty in roles, and inconsistencies with restricted schemas. In this paper, we study whether mid-sized open LLMs can perform schema-constrained EAE reliably at the document level on MAVEN-ARG. Our approach combines (i) role-set injection in prompts for schema compliance, (ii) parameter-efficient supervised fine-tuning (LoRA) using the same JSON-only interface used at inference, and (iii) deterministic decoding with post-processing that validates JSON, filters invalid roles, de-duplicates arguments, and aligns spans to the document window. Under the official MAVEN-ARG evaluator, fine-tuned mid-sized open models outperform previously reported GPT baselines across mention, entity-coreference, and event-coreference evaluations; our best model (Phi-4, 14B) reaches 42.39% F1 at the event-coreference level.",
       repoUrl: "https://github.com/dessertlab/EAE/",
-      paperUrl: "https://arxiv.org/abs/2607.16808",
+      paperUrl: "https://link.springer.com/chapter/10.1007/978-3-032-37667-1_11",
     },
   ],
   writings: [
@@ -546,6 +570,33 @@ export const DATA = {
       ],
     },
   ],
+  talks: [
+    {
+      title: "Speaker | Research Track",
+      organization:
+        "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+      dates: "Sep 2026",
+      location: "ECML PKDD 2026 Naples, Italy 🇮🇹",
+      description:
+        "A talk on role-set prompts, LoRA fine-tuning and JSON checks that make open LLMs follow an event schema",
+      image: "/logos/ecml_pkdd_2026_logo.svg",
+      galleryImage: "/TALK2026ECMLPKDD.jpeg",
+      galleryImageWidth: 2048,
+      galleryImageHeight: 1381,
+      technologies: [
+        { name: "NLP", icon: Languages },
+        { name: "Open LLMs", icon: BrainCircuit },
+        { name: "Information Extraction", icon: FileSearch },
+      ],
+      links: [
+        {
+          title: "Paper",
+          icon: <FileText className="h-4 w-4" />,
+          href: "/publications/schema-constrained-document-level-event-argument-extraction",
+        },
+      ],
+    },
+  ],
   workshops: [
     {
       title: "Graph Neural Networks (GNN) - Neo4j",
@@ -575,8 +626,8 @@ export const DATA = {
   volunteering: [
     {
       title: "Communication Expert Volunteer",
-      organization: "SFSCON | Südtirol Free Software Conference 2025",
-      dates: "Nov 2025",
+      organization: "SFSCON | Südtirol Free Software Conference",
+      dates: "Nov 2025 & 2026",
       image: "/SFSCON.png",
       galleryImage: "/VOLUNTEER2025SFSCON.jpeg",
       galleryImageWidth: 2048,

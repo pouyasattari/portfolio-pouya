@@ -13,6 +13,7 @@ import PublicationsSection from "@/components/section/publications-section";
 import SkillsSection from "@/components/section/skills-section";
 import WritingsSection from "@/components/section/writings-section";
 import VolunteeringSection from "@/components/section/volunteering-section";
+import TalksSection from "@/components/section/talks-section";
 import WorkshopsSection from "@/components/section/workshops-section";
 import { AnchorHeading } from "@/components/ui/anchor-heading";
 
@@ -109,6 +110,11 @@ export default function Page() {
       <section>
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <HackathonsSection />
+        </BlurFade>
+      </section>
+      <section>
+        <BlurFade delay={BLUR_FADE_DELAY * 13.25}>
+          <TalksSection />
         </BlurFade>
       </section>
       <section>

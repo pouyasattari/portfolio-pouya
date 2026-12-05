@@ -33,10 +33,6 @@ export default function HackathonsSection() {
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl sm:text-center">
               I like building things as a team!
             </h2>
-            <p className="w-full text-left text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed sm:text-center">
-              During my Master&apos;s, I attended European hackathons where
-              passionate people built incredible things in just 1-2 days
-            </p>
           </div>
         </div>
         <Timeline>

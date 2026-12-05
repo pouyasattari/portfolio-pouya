@@ -191,6 +191,14 @@ Related public link:
 
 - Source: https://github.com/pouyasattari/trash-detection-cleanloop-project
 
+### Talk: Speaker, Research Track, ECML PKDD 2026
+
+- Event: ECML PKDD 2026 (European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases), Naples, Italy
+- Dates: Sep 2026
+- About: a talk on role-set prompts, LoRA fine-tuning and JSON checks that make open LLMs follow an event schema
+- Topics: NLP, open LLMs, information extraction
+- Paper: https://www.sattari.org/publications/schema-constrained-document-level-event-argument-extraction
+
 ### Graph Neural Networks Workshop
 
 - Organization: University College Dublin
@@ -205,8 +213,8 @@ Related page:
 ### Volunteering
 
 - Role: Communication Expert Volunteer
-- Organization: SFSCON | Südtirol Free Software Conference 2025
-- Dates: Nov 2025
+- Organization: SFSCON | Südtirol Free Software Conference
+- Dates: Nov 2025 & 2026
 
 ## Academic Project Archive
 
@@ -311,6 +319,8 @@ Peer-reviewed and preprint research authored or co-authored by Pouya Sattari. Th
 - Landing page: https://www.sattari.org/publications/schema-constrained-document-level-event-argument-extraction
 - Authors: Roberto Pietrantuono, Antonio Guerriero, Pouya Sattari
 - Venue: ECML PKDD 2026 (European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases), Naples, Italy, Sep 7–11, 2026
+- Published in: Machine Learning and Knowledge Discovery in Databases. Research Track. ECML PKDD 2026. Lecture Notes in Computer Science, vol 16944, pp. 176–192, Springer, Cham
+- DOI: 10.1007/978-3-032-37667-1_11 — https://link.springer.com/chapter/10.1007/978-3-032-37667-1_11
 - Preprint: arXiv:2607.16808 — https://arxiv.org/abs/2607.16808
 - PDF: https://arxiv.org/pdf/2607.16808
 - Code & data: https://github.com/dessertlab/EAE/
@@ -325,20 +335,26 @@ Abstract:
 
 Event Argument Extraction (EAE) converts documents into structured event records by identifying argument spans and assigning them schema-defined roles. Document-level EAE is challenging due to long-range dependencies between triggers and arguments, cross-sentence context, and strict role constraints, which often lead to boundary errors, uncertainty in roles, and inconsistencies with restricted schemas. In this paper, we study whether mid-sized open LLMs can perform schema-constrained EAE reliably at the document level on MAVEN-ARG. Our approach combines (i) role-set injection in prompts for schema compliance, (ii) parameter-efficient supervised fine-tuning (LoRA) using the same JSON-only interface used at inference, and (iii) deterministic decoding with post-processing that validates JSON, filters invalid roles, de-duplicates arguments, and aligns spans to the document window. Under the official MAVEN-ARG evaluator, fine-tuned mid-sized open models outperform previously reported GPT baselines across mention, entity-coreference, and event-coreference evaluations; our best model (Phi-4, 14B) reaches 42.39% F1 at the event-coreference level.
 
-Cite as (APA):
+Cite as:
 
-Pietrantuono, R., Guerriero, A., & Sattari, P. (2026). Schema-Constrained Document-Level Event Argument Extraction with Lightweight LLM Fine-Tuning. arXiv:2607.16808. https://arxiv.org/abs/2607.16808
+Pietrantuono, R., Guerriero, A., Sattari, P. (2027). Schema-Constrained Document-Level Event Argument Extraction with Lightweight LLM Fine-Tuning. In: Ceci, M., et al. Machine Learning and Knowledge Discovery in Databases. Research Track. ECML PKDD 2026. Lecture Notes in Computer Science, vol 16944, pp. 176–192. Springer, Cham. https://doi.org/10.1007/978-3-032-37667-1_11
 
 BibTeX:
 
-    @misc{pietrantuono2026schemaconstraineddocumentleveleventargument,
+    @inproceedings{pietrantuono2026schemaconstraineddocumentleveleventargument,
           title={Schema-Constrained Document-Level Event Argument Extraction with Lightweight LLM Fine-Tuning},
-          author={Roberto Pietrantuono and Antonio Guerriero and Pouya Sattari},
-          year={2026},
+          author={Pietrantuono, Roberto and Guerriero, Antonio and Sattari, Pouya},
+          booktitle={Machine Learning and Knowledge Discovery in Databases. Research Track. ECML PKDD 2026},
+          series={Lecture Notes in Computer Science},
+          volume={16944},
+          pages={176--192},
+          year={2027},
+          publisher={Springer, Cham},
+          doi={10.1007/978-3-032-37667-1_11},
+          url={https://doi.org/10.1007/978-3-032-37667-1_11},
           eprint={2607.16808},
           archivePrefix={arXiv},
           primaryClass={cs.CL},
-          url={https://arxiv.org/abs/2607.16808},
     }
 
 ## Low-Priority or Excluded Content
